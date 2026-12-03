@@ -150,6 +150,40 @@
       margin-top: 34px;
     }
 
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 620px;
+      margin-top: 38px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-stat {
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 20px 12px 0;
+    }
+
+    .hero-stat + .hero-stat {
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-stat strong {
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .hero-stat span {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     .button {
       min-height: 50px;
       display: inline-flex;
@@ -191,6 +225,13 @@
       border-radius: 26px;
       background: var(--surface);
       box-shadow: 0 20px 60px rgba(30, 39, 34, .055);
+      transform-style: preserve-3d;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .profile-card:hover {
+      transform: perspective(900px) rotateY(-4deg) rotateX(3deg) translateY(-4px);
+      box-shadow: 18px 28px 70px rgba(30, 39, 34, .11);
     }
 
     .profile-card::after {
@@ -212,6 +253,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transform: translateZ(18px);
     }
 
     .card-label {
@@ -249,6 +291,7 @@
       align-items: center;
       gap: 17px;
       margin: 20px 0;
+      transform: translateZ(24px);
     }
 
     .monogram {
@@ -279,6 +322,7 @@
       gap: 7px;
       padding-top: 15px;
       border-top: 1px solid var(--line);
+      transform: translateZ(14px);
     }
 
     .profile-card-focus span {
@@ -366,6 +410,59 @@
       line-height: 1.72;
     }
 
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .process-card {
+      position: relative;
+      min-height: 190px;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(241,241,239,.72));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .process-card::after {
+      position: absolute;
+      right: -38px;
+      bottom: -55px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 16px rgba(232,232,229,.42), 0 0 0 17px var(--line);
+    }
+
+    .process-card:hover {
+      transform: perspective(700px) translateY(-5px) rotateX(2deg);
+      box-shadow: 10px 18px 35px rgba(30,39,34,.07);
+    }
+
+    .process-number {
+      display: block;
+      margin-bottom: 30px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .process-card h3 { margin: 0 0 7px; font-size: 16px; }
+
+    .process-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -382,13 +479,17 @@
       border-radius: 24px;
       background: var(--surface);
       text-decoration: none;
-      transition: transform .2s ease, border-color .2s ease;
+      transform-style: preserve-3d;
+      transition: transform .35s ease, border-color .25s ease, box-shadow .35s ease;
     }
 
     .project-card:hover, .project-card:focus-visible {
-      transform: translateY(-3px);
+      transform: perspective(900px) translateY(-8px) rotateX(2deg) rotateY(-2deg);
       border-color: #bdbdb8;
+      box-shadow: 12px 24px 46px rgba(30, 39, 34, .09);
     }
+
+    .project-card > * { transform: translateZ(10px); }
 
     .project-type {
       margin: 0 0 17px;
@@ -577,6 +678,7 @@
       .profile-card { min-height: 250px; }
       .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .expertise-card:last-child { grid-column: 1 / -1; min-height: unset; }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .project-card:last-child { grid-column: 1 / -1; }
       .section { padding-bottom: 60px; }
@@ -590,12 +692,16 @@
       .hero { grid-template-columns: 1fr; gap: 30px; padding: 63px 0 52px; }
       h1 { font-size: clamp(44px, 12vw, 62px); }
       .hero-copy { font-size: 15px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .hero-stat { min-height: 68px; }
+      .hero-stat + .hero-stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
       .profile-card { min-height: 210px; }
       .profile-card::after { right: -90px; bottom: -100px; }
       .section { padding-top: 27px; padding-bottom: 50px; }
       .section-heading { align-items: start; flex-direction: column; gap: 8px; }
       .expertise-grid { grid-template-columns: 1fr; }
       .expertise-card, .expertise-card:last-child { min-height: unset; grid-column: auto; }
+      .process-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
       .project-card, .project-card:last-child { min-height: 210px; grid-column: auto; }
       .icon-box { margin-bottom: 19px; }
@@ -624,16 +730,30 @@
       <section class="hero" id="home" aria-labelledby="intro-title">
         <div class="reveal">
           <p class="eyebrow">Cloud · Web · Mobile · SaaS</p>
-          <h1 id="intro-title">Digital products, from cloud to mobile.</h1>
+          <h1 id="intro-title">From idea to launch: web, mobile, and cloud, done right.</h1>
           <p class="hero-copy">
-            I’m Deia Mohamed, a cloud computing engineer and SaaS developer. I build websites, mobile applications, and the infrastructure behind useful digital products.
+            I’m Deia Mohamed, a cloud and software engineer in Algeria. I’ve built platforms for medical organizations, consultancies, and student communities, and I handle everything from the interface to the servers behind it.
           </p>
           <div class="hero-actions">
             <a class="button" href="#contact">
-              Get in touch
+              Start a project
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </a>
-            <a class="button button-secondary" href="#projects">Explore my work</a>
+            <a class="button button-secondary" href="#projects">See my work</a>
+          </div>
+          <div class="hero-stats" aria-label="Profile highlights">
+            <div class="hero-stat">
+              <strong>4+</strong>
+              <span>Connected disciplines</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Cloud</strong>
+              <span>Infrastructure first</span>
+            </div>
+            <div class="hero-stat">
+              <strong>SaaS</strong>
+              <span>Built for growth</span>
+            </div>
           </div>
         </div>
         <aside class="profile-card reveal reveal-delay" aria-label="Profile summary">
@@ -660,7 +780,7 @@
       <section class="section" id="expertise" aria-labelledby="expertise-title">
         <div class="section-heading">
           <h2 id="expertise-title">What I do</h2>
-          <p>From dependable cloud foundations to intuitive customer-facing applications.</p>
+          <p>One engineer for the whole product, front to back.</p>
         </div>
         <div class="expertise-grid">
           <article class="expertise-card">
@@ -668,29 +788,29 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9Z"/><path d="m9 13 3-3 3 3m-3-3v7"/></svg>
             </div>
             <h3>Cloud engineering</h3>
-            <p>Scalable cloud infrastructure and reliable systems designed to support growing products.</p>
+            <p>AWS infrastructure, Docker, and CI/CD pipelines that keep your app fast, secure, and online.</p>
           </article>
           <article class="expertise-card">
             <div class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01m-4 6 2 2 4-4"/></svg>
             </div>
             <h3>SaaS development</h3>
-            <p>Clean, maintainable software and thoughtful product experiences built for the long term.</p>
+            <p>Web platforms in TypeScript, structured to stay easy to maintain as your product grows.</p>
           </article>
           <article class="expertise-card">
             <div class="icon-box" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4m-3 13h2"/></svg>
             </div>
-            <h3>Mobile applications</h3>
-            <p>Cross-platform apps with React Native, bringing useful ideas to life on mobile.</p>
+            <h3>Mobile apps</h3>
+            <p>Cross-platform iOS and Android apps with React Native, sharing one codebase with your web product.</p>
           </article>
         </div>
       </section>
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <div class="section-heading">
-          <h2 id="projects-title">Selected projects</h2>
-          <p>Web and mobile products built for real organizations and student communities.</p>
+          <h2 id="projects-title">Projects</h2>
+          <p>Real products, live and in use.</p>
         </div>
         <div class="projects-grid">
           <a class="project-card" href="https://saealge.com/" target="_blank" rel="noopener noreferrer" aria-label="View SAECG website">
@@ -699,7 +819,7 @@
               SAECG
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </h3>
-            <p>Website for the Algerian Society of Clinical Embryology and Genetics, presenting its medical specialties, founder, and information for visitors.</p>
+            <p>Official website for the Algerian Society of Clinical Embryology and Genetics, presenting its specialties, founder, and patient information in French.</p>
             <div class="project-tags"><span>Website</span><span>Healthcare</span><span>French content</span></div>
           </a>
           <a class="project-card" href="https://cherryquality.com/" target="_blank" rel="noopener noreferrer" aria-label="View Cherry Quality website">
@@ -708,7 +828,7 @@
               Cherry Quality
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </h3>
-            <p>Website for a quality-management and accreditation consultancy serving healthcare, education, legal, and other sectors.</p>
+            <p>Website for a quality-management and accreditation consultancy serving healthcare, education, and legal sectors.</p>
             <div class="project-tags"><span>Website</span><span>Consulting</span><span>Quality</span></div>
           </a>
           <a class="project-card" href="https://stagi.cc/" target="_blank" rel="noopener noreferrer" aria-label="View Stagi student platform">
@@ -717,7 +837,7 @@
               Stagi
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
             </h3>
-            <p>A platform for students, with a React Native mobile application and a companion web experience built with TypeScript.</p>
+            <p>A student platform with a React Native mobile app and a TypeScript web companion.</p>
             <div class="project-tags"><span>React Native</span><span>TypeScript</span><span>Mobile + Web</span></div>
           </a>
         </div>
@@ -725,13 +845,13 @@
 
       <section class="section" id="stack" aria-labelledby="stack-title">
         <div class="section-heading">
-          <h2 id="stack-title">Tools of the trade</h2>
-          <p>Tools and technologies for application development, cloud infrastructure, and DevOps.</p>
+          <h2 id="stack-title">Tech stack</h2>
+          <p>The tools I use to build and ship.</p>
         </div>
         <div class="stack-panel">
           <div>
             <h3>Technology stack</h3>
-            <p>Choosing the right tools to make products fast, flexible, and dependable.</p>
+            <p>The tools I use to build and ship reliable products.</p>
           </div>
           <div class="tags" aria-label="Technologies">
             <span class="tag">JavaScript</span>
@@ -739,16 +859,11 @@
             <span class="tag">Python</span>
             <span class="tag">Bash</span>
             <span class="tag">React Native</span>
-            <span class="tag">Web development</span>
-            <span class="tag">Mobile applications</span>
-            <span class="tag">Cloud infrastructure</span>
             <span class="tag">AWS</span>
             <span class="tag">Docker</span>
             <span class="tag">Linux</span>
             <span class="tag">Git</span>
             <span class="tag">CI/CD</span>
-            <span class="tag">DevOps</span>
-            <span class="tag">SaaS</span>
           </div>
         </div>
       </section>
@@ -756,8 +871,8 @@
       <section class="section" id="contact" aria-labelledby="contact-title">
         <div class="contact-panel">
           <div>
-            <h2 id="contact-title">Have a good idea?</h2>
-            <p>Let’s talk about building something useful together.</p>
+            <h2 id="contact-title">Got a project in mind?</h2>
+            <p>Tell me what you're building.</p>
             <div class="contact-details">
               <a href="mailto:noohdeia@gmail.com">noohdeia@gmail.com</a>
               <a href="tel:+213550554235">+213 550 554 235</a>
@@ -782,8 +897,7 @@
     </main>
 
     <footer>
-      <span>Deia Mohamed · Cloud, Web &amp; SaaS Engineer</span>
-      <span>Designed with clarity. Built for the web.</span>
+      <span>&copy; 2026 Deia Mohamed · Cloud, Web &amp; SaaS Engineer</span>
     </footer>
   </div>
 </body>
